@@ -141,13 +141,8 @@ http://127.0.0.1:8000/docs
 - More advanced code search and retrieval techniques.
 - Cloud deployment and improved scalability.
 
-## 👥 Contributors
 
-This project is developed collaboratively. Contributions from team members are welcome.
 
-## 📌 Note
-
-RepoMind is an educational and development project designed to demonstrate AI-powered code understanding using Retrieval-Augmented Generation.
 
 ---
 
