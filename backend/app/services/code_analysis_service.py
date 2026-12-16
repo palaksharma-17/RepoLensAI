@@ -23,9 +23,14 @@ def analyze_python_file(file_path: str, source_code: str):
 
                 functions.append({
                     "name": node.name,
-                    "parameters": [
-                        arg.arg for arg in node.args.args
-                    ],
+                    "parameters": (
+    [arg.arg for arg in node.args.posonlyargs]
+    + [arg.arg for arg in node.args.args]
+    + ([node.args.vararg.arg] if node.args.vararg else [])
+    + [arg.arg for arg in node.args.kwonlyargs]
+    + ([node.args.kwarg.arg] if node.args.kwarg else [])
+),
+                    
                     "description": ast.get_docstring(node),
                     "line_number": node.lineno,
                     "type": (

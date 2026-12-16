@@ -17,6 +17,22 @@ def store_embeddings(chunks, embeddings, file_path, repo_id):
     Store code chunks and embeddings with repository metadata.
     """
 
+    if not chunks:
+        return 0
+
+    if len(chunks) != len(embeddings):
+        raise ValueError(
+            "Number of chunks must match number of embeddings"
+        )
+
+    if not file_path or not repo_id:
+        raise ValueError("file_path and repo_id are required")
+
+    if any(not chunk or not chunk.strip() for chunk in chunks):
+        raise ValueError("Chunks cannot be empty")
+
+    embedding_list = embeddings.tolist()
+
     ids = [
         f"{repo_id}:{file_path}:{i}"
         for i in range(len(chunks))
@@ -33,7 +49,7 @@ def store_embeddings(chunks, embeddings, file_path, repo_id):
     collection.upsert(
         ids=ids,
         documents=chunks,
-        embeddings=embeddings.tolist(),
+        embeddings=embedding_list,
         metadatas=metadatas
     )
 

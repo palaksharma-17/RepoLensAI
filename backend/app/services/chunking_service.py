@@ -16,6 +16,6 @@ def chunk_code(source_code: str, chunk_size: int = 1000, overlap: int = 200):
         if chunk.strip():
             chunks.append(chunk)
 
-        start += chunk_size - overlap
+        start += max(1, chunk_size - overlap)
 
     return chunks
