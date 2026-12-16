@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Code Explainer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">GitHub Code Explainer</div>
+        <span class="status">AI Powered</span>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <h1>Understand Any GitHub Repository</h1>
+            <p>
+                Analyze source code, explore its structure,
+                and ask questions using AI.
+            </p>
+        </section>
+
+        <!-- Repository Analysis -->
+        <section class="card">
+            <h2>Analyze Repository</h2>
+            <p>Enter a public GitHub repository URL.</p>
+
+            <div class="input-group">
+                <input
+                    type="url"
+                    id="repoUrl"
+                    placeholder="https://github.com/owner/repository"
+                >
+                <button id="analyzeBtn">Analyze Repository</button>
+            </div>
+
+            <p id="analysisStatus" class="status-message"></p>
+
+            <div id="repositoryResults" class="hidden">
+                <h3>Repository Information</h3>
+                <div id="repositoryInfo"></div>
+
+                <h3>Analysis Summary</h3>
+                <div id="analysisSummary"></div>
+            </div>
+        </section>
+
+        <!-- Ask Questions -->
+        <section class="card">
+            <h2>Ask Questions About Your Code</h2>
+            <p>Ask anything about the analyzed repository.</p>
+
+            <textarea
+                id="question"
+                placeholder="Example: How does this project handle authentication?"
+                rows="4"
+            ></textarea>
+
+            <button id="askBtn">Ask AI</button>
+
+            <p id="questionStatus" class="status-message"></p>
+
+            <div id="answerSection" class="hidden">
+                <h3>AI Explanation</h3>
+                <div id="answer" class="answer-box"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>GitHub Code Explainer | Powered by FastAPI and AI</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
